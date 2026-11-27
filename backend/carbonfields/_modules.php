@@ -57,6 +57,24 @@ function create_modules_field(bool $is_project = false) {
                     ])
                     ->set_max(3)
                     ->set_help_text('Wähle maximal drei Projekte für die Startseite aus.'),
+            ])
+
+            // -> page_intro
+            ->add_fields('page_intro', 'Seiteneinleitung', [
+                Field::make('text', 'title', 'Überschrift')
+                    ->set_required(),
+
+                Field::make('textarea', 'text', 'Einleitungstext')
+                    ->set_rows(5),
+
+                Field::make('image', 'image', 'Freigestelltes Bild')
+                    ->set_help_text('Optional. PNG oder WebP mit transparentem Hintergrund.'),
+            ])
+
+            // -> all_projects
+            ->add_fields('all_projects', 'Alle Projekte', [
+                Field::make('text', 'title', 'Überschrift')
+                    ->set_help_text('Optional. Alle veröffentlichten Projekte werden automatisch angezeigt.'),
             ]);
 
     }
@@ -214,10 +232,27 @@ function render_modules(): void {
                 );
                 break;
 
+            case 'page_intro':
+                $module['image'] = !empty($module['image'])
+                    ? get_media_by_id((int) $module['image'], 'full')
+                    : [];
+                break;
+
             case 'overview_projects':
                 $module['selection'] = array_map(function($item) {
                     return (int) $item['id'];
                 }, $module['selection'] ?? []);
+                break;
+
+            case 'all_projects':
+                $module['selection'] = get_posts([
+                    'post_type' => 'project',
+                    'post_status' => 'publish',
+                    'posts_per_page' => -1,
+                    'orderby' => 'date',
+                    'order' => 'DESC',
+                    'fields' => 'ids',
+                ]);
                 break;
 
             case 'image_gallery':
