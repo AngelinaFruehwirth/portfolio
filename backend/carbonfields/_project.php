@@ -1,48 +1,26 @@
-
 <?php
 
 use Carbon_Fields\Container;
 use Carbon_Fields\Field;
 
 
-/* Project Information */
+/* Project Teaser */
 
-Container::make('post_meta', '01 – Projektgrundlagen')
+Container::make('post_meta', '01 – Projektteaser')
     ->where('post_type', '=', 'project')
     ->set_priority('high')
+    ->add_fields([
 
-    // Hero
-    ->add_tab('Hero', [
+        Field::make('text', 'teaser_title', 'Teaser-Titel')
+            ->set_required(),
 
-        Field::make('text', 'hero_title', 'Hero-Titel')
-            ->set_help_text('Grosse Überschrift auf dem Hero-Bild. Falls leer, wird der Projekttitel verwendet.'),
-
-        Field::make('image', 'hero_image', 'Hero-Bild')
-            ->set_help_text('Grossformatiges Querformat. Falls leer, wird das Projektbild verwendet.'),
-
-    ])
-
-    // Project Information
-    ->add_tab('Projektinformationen', [
-
-        Field::make('textarea', 'lead', 'Einleitungstext (Lead)')
+        Field::make('image', 'image', 'Teaser-Bild')
             ->set_required()
-            ->set_rows(3)
-            ->set_help_text('Kurze Einführung in das Projekt.'),
+            ->set_width(35),
 
-        Field::make('image', 'image', 'Projektbild')
-            ->set_required()
-            ->set_width(35)
-            ->set_help_text('Bild für die Projektseite und die Projektübersicht.'),
-
-        Field::make('textarea', 'description', 'Projektbeschreibung')
+        Field::make('textarea', 'description', 'Teaser-Beschreibung')
             ->set_required()
             ->set_width(65)
-            ->set_rows(5)
-            ->set_help_text('Beschreibung des Projekts. Wird auch für den Teaser verwendet.'),
-
-        Field::make('textarea', 'credits', 'Credits')
-            ->set_rows(3)
-            ->set_help_text('Beteiligte Personen, Verantwortlichkeiten oder Zusammenarbeit.'),
+            ->set_rows(4),
 
     ]);

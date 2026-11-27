@@ -1,4 +1,3 @@
-
 <?php
 
 use Carbon_Fields\Container;
@@ -9,7 +8,11 @@ use Carbon_Fields\Field;
 
 function create_modules_field(bool $is_project = false) {
 
-    $modules = Field::make('complex', 'modules', 'Inhaltsmodule')
+    // -> Unterschiedliche Feldnamen für Seiten und Projekte
+
+    $field_name = $is_project ? 'project_modules' : 'modules';
+
+    $modules = Field::make('complex', $field_name, 'Inhaltsmodule')
         ->set_help_text('Inhalte hinzufügen und in die gewünschte Reihenfolge bringen.');
 
 
@@ -54,6 +57,48 @@ function create_modules_field(bool $is_project = false) {
                     ])
                     ->set_max(3)
                     ->set_help_text('Wähle maximal drei Projekte für die Startseite aus.'),
+            ]);
+
+    }
+
+
+    // -> Projektspezifische Module
+
+    if ($is_project) {
+
+        $modules
+
+            // -> project_hero
+            ->add_fields('project_hero', 'Hero', [
+                Field::make('text', 'title', 'Hero-Titel')
+                    ->set_required(),
+
+                Field::make('image', 'image', 'Hintergrundbild')
+                    ->set_required(),
+            ])
+
+            // -> project_intro
+            ->add_fields('project_intro', 'Einleitung', [
+                Field::make('textarea', 'text', 'Einleitungstext')
+                    ->set_required()
+                    ->set_rows(4),
+            ])
+
+            // -> project_details
+            ->add_fields('project_details', 'Bild & Text', [
+                Field::make('image', 'image', 'Bild')
+                    ->set_required()
+                    ->set_width(35),
+
+                Field::make('text', 'title', 'Überschrift')
+                    ->set_width(65),
+
+                Field::make('rich_text', 'text', 'Text')
+                    ->set_required(),
+
+                Field::make('textarea', 'credits', 'Credits')
+                    ->set_rows(3)
+                    ->set_help_text('Optional. Beteiligte Personen oder Verantwortlichkeiten.'),
             ]);
 
     }
@@ -125,7 +170,7 @@ Container::make('post_meta', 'Flexible Inhaltsmodule')
 
 // -> Module für Projekte
 
-Container::make('post_meta', '02 – Flexible Projektinhalte')
+Container::make('post_meta', '02 – Seiteninhalt')
     ->where('post_type', '=', 'project')
     ->set_priority('low')
     ->add_fields([
@@ -137,7 +182,16 @@ Container::make('post_meta', '02 – Flexible Projektinhalte')
 
 function render_modules(): void {
 
-    $modules = carbon_get_the_post_meta('modules');
+    // -> Passenden Feldnamen anhand des Seitentyps bestimmen
+
+    $field_name = get_post_type() === 'project'
+        ? 'project_modules'
+        : 'modules';
+
+
+    // -> Gespeicherte Module abrufen
+
+    $modules = carbon_get_the_post_meta($field_name);
 
     if (empty($modules)) {
         return;
@@ -151,6 +205,8 @@ function render_modules(): void {
 
             case 'example':
             case 'hero_front':
+            case 'project_hero':
+            case 'project_details':
             case 'single_image':
                 $module['image'] = get_media_by_id(
                     $module['image'],
