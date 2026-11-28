@@ -75,6 +75,17 @@ function create_modules_field(bool $is_project = false) {
             ->add_fields('all_projects', 'Alle Projekte', [
                 Field::make('text', 'title', 'Überschrift')
                     ->set_help_text('Optional. Alle veröffentlichten Projekte werden automatisch angezeigt.'),
+            ])
+
+            // -> contact_form
+            ->add_fields('contact_form', 'Kontaktformular', [
+                Field::make('text', 'title', 'Überschrift')
+                    ->set_required()
+                    ->set_default_value('Kontakt'),
+
+                Field::make('textarea', 'text', 'Einleitungstext')
+                    ->set_rows(3)
+                    ->set_help_text('Optional. Kurzer Text oberhalb des Kontaktformulars.'),
             ]);
 
     }
