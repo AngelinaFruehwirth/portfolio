@@ -1,3 +1,4 @@
+
 <?php
 
 use Carbon_Fields\Container;
@@ -134,6 +135,30 @@ function create_modules_field(bool $is_project = false) {
                 ->set_required()
                 ->set_rows(4)
                 ->set_help_text('Zitat für den vinofarbenen Abschnitt.'),
+        ])
+
+        // -> marquee
+        ->add_fields('marquee', 'Lauftext', [
+            Field::make('text', 'text', 'Lauftext')
+                ->set_required()
+                ->set_help_text('Text eingeben, der sich fortlaufend über den Bildschirm bewegt.'),
+
+            Field::make('select', 'speed', 'Animationsgeschwindigkeit')
+                ->set_options([
+                    'slow' => 'Langsam',
+                    'normal' => 'Normal',
+                    'fast' => 'Schnell',
+                ])
+                ->set_default_value('normal')
+                ->set_width(50),
+
+            Field::make('select', 'direction', 'Laufrichtung')
+                ->set_options([
+                    'left' => 'Von rechts nach links',
+                    'right' => 'Von links nach rechts',
+                ])
+                ->set_default_value('left')
+                ->set_width(50),
         ])
 
         // todo: add new modules here

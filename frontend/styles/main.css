@@ -1738,3 +1738,160 @@ and (prefers-reduced-motion: no-preference) {
     }
 
 }
+
+/* Marquee Module */
+
+[data-module="marquee"] {
+
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-vino);
+    color: var(--color-creme);
+    padding: 40px 0;
+
+
+    /* Accessible Text */
+
+    .marquee-accessible {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+
+    /* Marquee Track */
+
+    .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marquee-scroll 40s linear infinite;
+    }
+
+
+    /* Marquee Group */
+
+    .marquee-group {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        flex-shrink: 0;
+        min-width: 100vw;
+    }
+
+
+    /* Marquee Text */
+
+    .marquee-text {
+        font-family: var(--font-display);
+        font-size: clamp(32px, 6vw, 90px);
+        line-height: 1.2;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+
+    /* Marquee Separator */
+
+    .marquee-separator {
+        font-family: var(--font-primary);
+        font-size: clamp(28px, 5vw, 70px);
+        margin: 0 40px;
+    }
+
+
+    /* Pause Animation on Hover */
+
+    &:hover .marquee-track {
+        animation-play-state: paused;
+    }
+
+}
+
+
+/* Marquee Animation */
+
+@keyframes marquee-scroll {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* Marquee Speed */
+
+[data-module="marquee"][data-speed="slow"] .marquee-track {
+    animation-duration: 60s;
+}
+
+[data-module="marquee"][data-speed="normal"] .marquee-track {
+    animation-duration: 40s;
+}
+
+[data-module="marquee"][data-speed="fast"] .marquee-track {
+    animation-duration: 20s;
+}
+
+
+/* Marquee Direction */
+
+[data-module="marquee"][data-direction="right"] .marquee-track {
+    animation-direction: reverse;
+}
+
+
+/* Marquee Module: Mobile */
+
+@media (max-width: 768px) {
+
+    [data-module="marquee"] {
+
+        padding: 25px 0;
+
+        .marquee-separator {
+            margin: 0 24px;
+        }
+
+    }
+
+}
+
+
+/* Marquee: Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    [data-module="marquee"] {
+
+        .marquee-track {
+            display: none;
+        }
+
+        .marquee-accessible {
+            position: static;
+            width: auto;
+            height: auto;
+            margin: 0;
+            padding: 0 24px;
+            clip-path: none;
+            white-space: normal;
+            font-family: var(--font-display);
+            font-size: clamp(24px, 4vw, 60px);
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+    }
+
+}
