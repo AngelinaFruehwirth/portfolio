@@ -1138,20 +1138,23 @@
     /* Footer */
 
     [data-layout="footer"] {
-        padding: 60px 7% 40px;
+        padding: 24px 7% 20px;
         flex-direction: column;
         align-items: flex-start;
-        gap: 40px;
+        gap: 16px;
 
         .footer-brand {
-            width: 100%;
-            gap: 24px;
+            display: contents;
+
+            > a { order: 0; width: 100%; }
 
             .logo { max-width: 340px; }
-            .copyright { font-size: 12px; }
+            .copyright { order: 2; font-size: 12px; margin: 0; }
         }
 
         .footer-links {
+            order: 1;
+            gap: 8px;
             align-items: flex-start;
             margin-bottom: 0;
 
@@ -1162,7 +1165,9 @@
 
             .socials {
                 justify-content: flex-start;
-                img { width: 22px; height: 22px; }
+                gap: 4px;
+                a { display: inline-flex; align-items: center; justify-content: flex-start; min-width: 44px; min-height: 44px; }
+                img { width: 24px; height: 24px; }
             }
         }
     }
@@ -1176,7 +1181,7 @@
 
     [data-page="page"][data-slug="ueber-mich"] > [data-module="page-intro"] {
         min-height: 0;
-        padding: 40px 7% 20px;
+        padding: 8px 7% 20px;
         display: flex;
         flex-direction: column;
 
@@ -1188,13 +1193,14 @@
             position: static;
             order: -1;
             width: 100%;
-            height: 340px;
-            margin: 0 0 24px;
-            object-position: center bottom;
+            height: clamp(230px, 65vw, 360px);
+            margin: 0;
+            transform: translate(8%, 6px);
+            object-position: right bottom;
         }
 
         .title {
-            font-size: clamp(28px, 7vw, 60px);
+            font-size: clamp(30px, 8vw, 60px);
         }
     }
 
@@ -1226,6 +1232,12 @@
         }
 
         .project-category {
+            width: max-content;
+            min-width: 35%;
+            max-width: 90%;
+            box-sizing: border-box;
+            white-space: normal;
+            overflow-wrap: anywhere;
             font-size: 13px;
         }
 
@@ -1242,8 +1254,9 @@
     /* Quote Block Module */
 
     [data-module="quote-block"] {
-        min-height: 300px;
-        padding: 60px 7%;
+        min-height: 225px;
+        padding: 45px 7%;
+        box-sizing: border-box;
 
         .quote {
             font-size: clamp(24px, 5vw, 36px);
@@ -1258,7 +1271,8 @@
         min-height: 350px;
 
         .hero-title {
-            font-size: clamp(32px, 9vw, 70px);
+            font-size: clamp(24px, 8.5vw, 70px);
+            overflow-wrap: anywhere;
             line-height: 1;
         }
 
@@ -1285,7 +1299,7 @@
     }
 
     [data-module="project-hero"] .hero-title {
-        font-size: clamp(28px, 8vw, 70px);
+        font-size: clamp(24px, 8vw, 70px);
     }
 
     [data-page="project"] > [data-module="quote-block"] {
@@ -1351,13 +1365,27 @@
         }
 
         .gallery-pagination {
-            margin-top: 16px;
-            gap: 10px;
+            margin-top: 4px;
+            gap: 0;
         }
 
         .gallery-dot {
-            width: 10px;
-            height: 10px;
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            background-color: transparent;
+
+            &::before {
+                content: "";
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background-color: var(--color-grey);
+            }
+
+            &.active { background-color: transparent; }
+            &.active::before { background-color: var(--color-vino); }
         }
     }
 
@@ -1400,7 +1428,7 @@
     /* Page Intro Module */
 
     [data-module="page-intro"] {
-        padding: 40px 7%;
+        padding: 24px 7% 32px;
         min-height: 0;
         display: flex;
         flex-direction: column;
@@ -1409,12 +1437,14 @@
             position: static;
             order: -1;
             width: 100%;
-            height: 280px;
-            margin-bottom: 16px;
+            height: clamp(280px, 78vw, 420px);
+            margin-bottom: -18px;
+            object-position: center bottom;
         }
 
         .intro-content {
             width: 100%;
+            z-index: 2;
         }
 
         .title {
@@ -1424,6 +1454,16 @@
         .text {
             max-width: 100%;
             font-size: 16px;
+        }
+    }
+
+    /* Project overview intro: image overlaps the title in the foreground */
+    [data-page="page"][data-slug="projekte"] > [data-module="page-intro"] {
+        .intro-image {
+            position: relative;
+            transform: translate(20%, 28px);
+            margin-bottom: -4px;
+            z-index: 3;
         }
     }
 
@@ -1469,4 +1509,125 @@
 /* BREAKPOINT: xxs */
 @media (max-width: 400px) {
 
+}
+
+/* Tablet: Page Intro Module */
+@media (min-width: 641px) and (max-width: 1024px) {
+    [data-page="page"]:is([data-slug="projekte"], [data-slug="ueber-mich"]) > [data-module="page-intro"] {
+        display: grid;
+        grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+        align-items: center;
+        gap: 20px;
+        padding: 48px 7% 36px;
+        min-height: 0;
+
+        .intro-content {
+            grid-column: 1;
+            grid-row: 1;
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .title {
+            font-size: clamp(32px, 5.1vw, 58px);
+            overflow-wrap: normal;
+        }
+
+        .text {
+            max-width: 100%;
+            font-size: 16px;
+        }
+
+        .intro-image {
+            grid-column: 2;
+            grid-row: 1;
+            position: static;
+            order: 0;
+            width: 100%;
+            height: clamp(240px, 39vw, 400px);
+            max-height: none;
+            margin: 0;
+            transform: none;
+            translate: none;
+            object-fit: contain;
+            object-position: center;
+        }
+    }
+
+    [data-page="page"][data-slug="ueber-mich"] > [data-module="page-intro"] {
+        .title {
+            font-size: clamp(27px, 4.25vw, 48px);
+        }
+    }
+}
+
+/* Header: Contact Button Contrast */
+[data-layout="header"] .nav-container .nav .nav-contact a {
+    color: var(--color-vino);
+}
+
+
+/* Desktop: Page Intro Top Spacing */
+@media (min-width: 1025px) {
+    [data-page="page"]:is([data-slug="projekte"], [data-slug="ueber-mich"]) > [data-module="page-intro"] {
+        padding-top: calc(clamp(120px, 9vw, 160px) + 64px);
+        min-height: 644px;
+
+        .intro-image {
+            top: 76px;
+        }
+    }
+}
+
+
+/* Desktop: Fullscreen Hero Modules */
+@media (min-width: 1025px) {
+    :root {
+        --desktop-header-height: 88px;
+        --desktop-admin-bar-height: 0px;
+    }
+
+    body.admin-bar {
+        --desktop-admin-bar-height: 32px;
+    }
+
+    [data-layout="header"] {
+        box-sizing: border-box;
+        height: var(--desktop-header-height);
+    }
+
+    [data-module="hero-front"],
+    [data-module="hero_front"],
+    [data-page="project"] > [data-module="project-hero"] {
+        box-sizing: border-box;
+        height: calc(100vh - var(--desktop-header-height) - var(--desktop-admin-bar-height));
+        height: calc(100dvh - var(--desktop-header-height) - var(--desktop-admin-bar-height));
+        min-height: 0;
+    }
+
+    [data-module="project-hero"] .hero-title {
+        font-size: clamp(32px, 5.6vw, 105px);
+        text-wrap: balance;
+        word-break: normal;
+        overflow-wrap: anywhere;
+        margin: 0;
+    }
+}
+
+
+/* Desktop: Compact Footer */
+@media (min-width: 1025px) {
+    [data-layout="footer"] {
+        padding: 24px 8% 24px;
+
+        .footer-brand {
+            gap: 16px;
+        }
+
+        .footer-links {
+            margin-bottom: 24px;
+        }
+    }
 }
