@@ -1,13 +1,11 @@
 
-console.log('hoi js');
-
-
 /* Initialization of all available modules. */
 
 document.addEventListener('DOMContentLoaded', () => {
 
     initImageGallery();
     initMobileMenu();
+    initCustomCursor();
 
 });
 
@@ -194,6 +192,198 @@ function initImageGallery() {
             });
 
         });
+
+    });
+
+}
+
+
+/* Custom Cursor */
+
+function initCustomCursor() {
+
+
+    /* Check device and motion preferences */
+
+    const media = window.matchMedia(
+        '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+    );
+
+
+    /* Create cursor element */
+
+    const cursor = document.createElement('div');
+
+    cursor.classList.add('custom-cursor');
+    cursor.setAttribute('aria-hidden', 'true');
+
+    document.body.appendChild(cursor);
+
+
+    /* Define hover elements */
+
+    const hoverElements = [
+        'a',
+        'button',
+        '[role="button"]',
+        'h1',
+        'h2',
+        'h3',
+        'h4',
+        'h5',
+        'h6',
+        'p',
+        'li',
+        'blockquote',
+        'figcaption',
+        'label',
+        'img',
+        'svg',
+        'video',
+        '.project-card',
+        '.project-category',
+        '.gallery-dot',
+        '.hero-title',
+        '.hero-subline',
+        '.title',
+        '.quote',
+        '.lead',
+        '.copyright'
+    ].join(', ');
+
+
+    /* Define dark background elements */
+
+    const darkElements = [
+        '[data-layout="header"]',
+        '[data-layout="footer"]',
+        '[data-module="quote-block"]',
+        '[data-module="hero-front"]',
+        '[data-module="hero_front"]',
+        '[data-module="project-hero"]',
+        '.project-category',
+        '.submit-button:not(:disabled)'
+    ].join(', ');
+
+
+    /* Preserve native cursor on form fields and embedded content */
+
+    const nativeElements = [
+        'input',
+        'textarea',
+        'select',
+        '[contenteditable="true"]',
+        'iframe',
+        'button:disabled',
+        '#wpadminbar'
+    ].join(', ');
+
+
+    /* Hide custom cursor */
+
+    function hideCursor() {
+
+        cursor.classList.remove(
+            'is-visible',
+            'is-hovering',
+            'is-dark'
+        );
+
+    }
+
+
+    /* Track mouse position without delay */
+
+    document.addEventListener('pointermove', event => {
+
+        if (!media.matches || event.pointerType !== 'mouse') {
+
+            hideCursor();
+            return;
+
+        }
+
+        const target = event.target;
+
+        if (!(target instanceof Element)) {
+            hideCursor();
+            return;
+        }
+
+        if (target.closest(nativeElements)) {
+
+            hideCursor();
+            return;
+
+        }
+
+
+        /* Update cursor position immediately */
+
+        cursor.style.left = `${event.clientX}px`;
+        cursor.style.top = `${event.clientY}px`;
+
+
+        /* Transparent cursor over text, images and links */
+
+        cursor.classList.toggle(
+            'is-hovering',
+            !!target.closest(hoverElements)
+        );
+
+
+        /* Adjust cursor color to background */
+
+        cursor.classList.toggle(
+            'is-dark',
+            !!target.closest(darkElements)
+        );
+
+
+        /* Show custom cursor */
+
+        cursor.classList.add('is-visible');
+
+    }, { passive: true });
+
+
+    /* Hide cursor when leaving the website */
+
+    document.documentElement.addEventListener(
+        'pointerleave',
+        hideCursor
+    );
+
+    window.addEventListener('blur', hideCursor);
+
+
+    /* Hide cursor when entering embedded content */
+
+    document.addEventListener('pointerover', event => {
+
+        if (
+            event.target instanceof Element &&
+            event.target.closest(nativeElements)
+        ) {
+
+            hideCursor();
+
+        }
+
+    });
+
+
+    /* Respect changes in device and motion preferences */
+
+    media.addEventListener('change', hideCursor);
+
+    document.addEventListener('visibilitychange', () => {
+
+        if (document.hidden) {
+
+            hideCursor();
+
+        }
 
     });
 

@@ -22,15 +22,6 @@ function create_modules_field(bool $is_project = false) {
 
         $modules
 
-            // -> example
-            ->add_fields('example', 'Beispiel', [
-                Field::make('text', 'title', 'Titel')
-                    ->set_required(),
-
-                Field::make('image', 'image', 'Bild')
-                    ->set_required(),
-            ])
-
             // -> hero_front
             ->add_fields('hero_front', 'Hero Startseite', [
                 Field::make('text', 'title', 'Titel')
@@ -232,7 +223,6 @@ function render_modules(): void {
 
         switch ($module['_type']) {
 
-            case 'example':
             case 'hero_front':
             case 'project_hero':
             case 'project_details':

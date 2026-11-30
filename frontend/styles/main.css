@@ -5,11 +5,6 @@
 /* Definition of base styles. */
 :root {
 
-    /* colors */
-    --color-white: #ffffff;
-    --color-black: #000000;
-    --color-accent: #ff0000;
-
     /* Portfolio colors */
     --color-vino: #381932;
     --color-creme: #FFF3E6;
@@ -173,8 +168,8 @@
                 margin: 0;
 
                 a {
-                    font-family: var(--font-primary);
-                    font-size: 20px;
+                    font-family: var(--font-display);
+                    font-size: 16px;
                     font-weight: 400;
                     color: var(--color-creme);
                     text-decoration: none;
@@ -490,32 +485,6 @@
     overflow: clip;
     position: relative;
     width: 100%;
-}
-
-
-/* Example Module */
-
-[data-module="example"] {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-
-    & > .image {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        inset: 0;
-    }
-
-    & > .title {
-        position: relative;
-        color: white;
-        font: var(--font-h1);
-        text-align: center;
-    }
 }
 
 
@@ -1629,5 +1598,81 @@
         .footer-links {
             margin-bottom: 24px;
         }
+    }
+}
+
+/* Custom Cursor */
+
+.custom-cursor {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine)
+and (prefers-reduced-motion: no-preference) {
+
+    .custom-cursor {
+        --cursor-color: var(--color-vino);
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 20px;
+        height: 20px;
+        box-sizing: border-box;
+        border: 2px solid var(--cursor-color);
+        background-color: var(--cursor-color);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 99999;
+        opacity: 0;
+        transform: translate(-50%, -50%);
+        transition:
+            width 0.15s ease,
+            height 0.15s ease,
+            background-color 0.15s ease;
+    }
+
+    .custom-cursor.is-visible {
+        opacity: 1;
+    }
+
+    .custom-cursor.is-hovering {
+        width: 28px;
+        height: 28px;
+        background-color: transparent;
+    }
+
+    /* Cursor contrast on dark sections */
+    .custom-cursor.is-dark,
+    body:has(:is([data-layout="header"], [data-layout="footer"], [data-module="quote-block"], [data-module="hero-front"], [data-module="hero_front"], [data-module="project-hero"], .project-category, .submit-button:not(:disabled)):hover) .custom-cursor {
+        --cursor-color: var(--color-creme);
+    }
+
+    /* Hide custom cursor over form fields and embedded videos */
+    body:has(:is(input, textarea, select, [contenteditable="true"], iframe, button:disabled, #wpadminbar):hover) .custom-cursor {
+        opacity: 0;
+    }
+}
+
+/* Hide default cursor */
+
+@media (hover: hover) and (pointer: fine)
+and (prefers-reduced-motion: no-preference) {
+
+    body:has(.custom-cursor.is-visible),
+    body:has(.custom-cursor.is-visible) * {
+        cursor: none !important;
+    }
+
+    body:has(.custom-cursor.is-visible) :is(input, textarea, [contenteditable="true"]) {
+        cursor: text !important;
+    }
+
+    body:has(.custom-cursor.is-visible) :is(select, iframe, #wpadminbar, #wpadminbar *) {
+        cursor: auto !important;
+    }
+
+    body:has(.custom-cursor.is-visible) button:disabled {
+        cursor: not-allowed !important;
     }
 }

@@ -1,2 +1,143 @@
-# portfolio
-mein portfolio
+**Portfolio – Angelina Frühwirth**
+
+**1. Kurzbeschreibung**
+
+Im Rahmen von IM V habe ich mein eigenes Portfolio konzipiert, gestaltet und technisch umgesetzt. Mein Ziel war es, eine persönliche Website zu erstellen, auf der ich sowohl Projekte aus dem Studium als auch berufliche und private kreative Arbeiten präsentieren kann.
+
+Mir war wichtig, dass die Website meine Persönlichkeit im Design widerspiegelt und nicht wie ein klassisches Portfolio-Template aussieht. Gleichzeitig wollte ich eine langfristig nutzbare Website entwickeln, die ich auch nach dem Studium selbstständig pflegen und erweitern kann.
+
+**Live-Website:** https://angelina-fruehwirth.ch
+
+**2. Gestaltungskonzept**
+
+Zu Beginn habe ich mich mit meiner eigenen visuellen Identität auseinandergesetzt. Gestalterisch wollte ich eine Mischung aus modernem Editorial Design, Streetstyle und einer gewissen Verspieltheit schaffen.
+
+Charakteristisch für mein Design sind grosse, markante Überschriften, asymmetrische Bildkompositionen, überlagernde Elemente und mein selbstgezeichnetes Graffiti-Logo mit meinen Initialen AF. Gleichzeitig sorgen grosszügige Abstände und eine reduzierte Farbpalette für Ruhe.
+
+**Farbpalette**
+
+- Vino – #381932
+- Creme – #FFF3E6
+- Sky – #B5C5D4
+- Grey – #A09F9F
+
+**Typografie**
+
+- Special Gothic Expanded One für Headlines
+- Poppins für Fliesstexte und weitere Textelemente
+
+**3. Technische Umsetzung**
+
+Als technische Grundlage diente das im Unterricht zur Verfügung gestellte WordPress-Boilerplate sowie die dazugehörigen Videos von Lea. Das Boilerplate habe ich entsprechend meinen gestalterischen und funktionalen Anforderungen erweitert und angepasst.
+
+**Verwendete Technologien und Tools**
+
+- WordPress als Content-Management-System
+- Carbon Fields für individuelle Backend-Felder
+- PHP für die dynamische Ausgabe der Inhalte
+- CSS für das Styling und Responsive Design
+- JavaScript für interaktive Elemente
+- Figma für die visuelle Konzeption
+- GitHub für die Versionsverwaltung
+- Infomaniak für das Hosting
+- ChatGPT als Unterstützung bei der Programmierung und Fehlersuche
+
+**Modularer Aufbau**
+
+Ein wichtiger Bestandteil meiner Website ist der modulare Aufbau. Anstatt sämtliche Inhalte fix im Code zu hinterlegen, habe ich verschiedene Inhaltsmodule erstellt, die ich im WordPress-Backend flexibel hinzufügen, bearbeiten und anordnen kann.
+
+Dazu gehören unter anderem:
+
+- Hero Startseite
+- Hero Projektdetailseite
+- Seiteneinleitung mit freigestelltem Bild
+- Kuratierte Projektübersicht für die Startseite
+- Automatische Übersicht aller Projekte im Grid
+- Textabschnitt
+- Zitat
+- Bild & Text
+- Einzelbild
+- Bildergalerie mit Pagination
+- YouTube-Video
+- Kontaktformular
+
+Dabei habe ich zwischen seitenspezifischen, projektspezifischen und universell einsetzbaren Modulen unterschieden.
+
+**4. Entwicklungsprozess**
+
+**Phase 1 – Konzeption und Design**
+
+Zu Beginn habe ich mir Gedanken darüber gemacht, wie ich mich und meine Arbeiten präsentieren möchte. Daraus entstanden meine visuelle Identität, die Farbpalette, die Typografie und erste Layouts in Figma.
+
+**Phase 2 – Technische Grundlagen**
+
+Anschliessend habe ich mich mit der Struktur des WordPress-Boilerplates auseinandergesetzt und die Videos von Lea durchgearbeitet. Damit habe ich mir mal eine Grundlage für die Website eingerichtet um von diesem Punkt aus dann selbst weiterzumachen.
+
+**Phase 3 – Entwicklung der Inhaltsmodule**
+
+Ich habe die einzelnen Module Schritt für Schritt entwickelt. Dabei bin ich grundsätzlich immer nach demselben Prinzip vorgegangen:
+
+1. Felder im Backend definieren
+2. Backend testen und Testinhalte erfassen
+3. Daten für das Frontend aufbereiten
+4. Entsprechendes PHP-Template erstellen
+5. Modul mit CSS gestalten
+6. Darstellung und Funktion überprüfen
+
+Während der Umsetzung habe ich die Struktur teilweise nochmals überarbeitet, da mir aufgefallen ist, dass gewisse Felder doppelt vorhanden waren oder das Backend kompliziert und unübersichtlich wurde.
+
+**Phase 4 – Navigation und weitere Funktionen**
+
+Nachdem die grundlegenden Seiten und Module funktionierten (wohoo), habe ich mich mit der Navigation, dem mobilen Burger-Menü, dem Footer, den Social-Media-Verlinkungen und dem Favicon beschäftigt. Zudem habe ich die Seiten für Datenschutz und Impressum erstellt. Die Texte hierfür habe ich mir von ChatGPT recherchieren und anschliessend generieren lassen
+
+**Phase 5 – Responsive Design**
+
+Ein relativ grosser Teil der Umsetzung bestand darin, die Website für verschiedene Bildschirmgrössen zu optimieren. Ich habe die einzelnen Seiten in den Entwicklertools des Browsers überprüft und die CSS-Regeln schrittweise angepasst. Besonders die Über-mich-Seite und die Projektübersicht benötigten mehrere Überarbeitungen, da die freigestellten Bilder je nach Bildschirmgrösse unterschiedlich mit den Texten interagierten.
+
+**5. Schwierigkeiten und Herausforderungen**
+
+**Verständnis der Boilerplate-Struktur**
+
+Zu Beginn fiel es mir schwer, den Überblick über die verschiedenen Dateien und deren Funktionen zu behalten. Besonders das Zusammenspiel zwischen Carbon Fields, der Datenaufbereitung und den PHP-Templates war für mich nicht direkt verständlich. Es sah für mich am Anfang aus wie ein “Code-Sumpf” aber dank der tollen Videos von Lea hatte ich den Dreh ziemlich schnell raus.
+
+**PHP und Syntaxfehler**
+
+Bei der Erstellung neuer Module kam es immer wieder zu kleineren Syntaxfehlern, beispielsweise durch fehlende Zeichen oder fehlerhafte Methodenverkettungen. Das führte jeweils dazu dass meine Website einen Fatal Error warf und mir beim ersten mal einen ziemlichen Schock verpasste. Dadurch habe ich aber gelernt, Änderungen schrittweise vorzunehmen, die Funktion regelmässig zu überprüfen und ruhe zu bewahren :)
+
+**Struktur des WordPress-Backends**
+
+Während der Entwicklung wurde mein Backend zunehmend unübersichtlich. Teilweise waren Felder doppelt vorhanden oder Inhalte konnten nicht so flexibel eingesetzt werden, wie ich es wollte. Deshalb habe ich die Struktur nochmals überarbeitet und die Inhaltsmodule für normale Seiten und Projekte voneinander getrennt. Dadurch wurde das Backend deutlich übersichtlicher und flexibler.
+
+**Responsive Bild-Text-Kompositionen**
+
+Die grösste gestalterische Herausforderung war für mich die responsive Umsetzung der freigestellten Bilder auf der Über-mich-Seite und der Projektübersicht. Auf Desktop funktionierten die überlagernden Bild-Text-Kompositionen gut. Auf Mobile wirkten die Bilder hingegen zunächst verloren und hatten kaum noch eine Verbindung zur Überschrift. Bei gewissen Tablet-Grössen überlagerten die Bilder sogar den Fliesstext, wodurch dieser nicht mehr vollständig lesbar war. Ich habe deshalb verschiedene Bildpositionen, Grössen, Abstände und Überlagerungen ausprobiert. Für die Tablet-Ansicht wurde schliesslich eine eigene Layoutlösung definiert.
+
+**Burger-Menü und Browser-Cache**
+
+Das mobile Burger-Menü war zunächst sichtbar, reagierte aber nicht wie gewünscht auf einen Klick. Bei der Fehlersuche spielte auch der Browser-Cache eine Rolle. Dadurch wurde mir bewusst, dass nicht jeder vermeintliche Programmierfehler tatsächlich im Code liegen muss und es sich lohnt, auch den Cache zu überprüfen.
+
+**Unterschiedlich lange Inhalte**
+
+Da meine Website dynamisch über WordPress befüllt wird, müssen die Layouts auch mit unterschiedlich langen Texten und Projekttiteln funktionieren. Bei längeren Projekttiteln entstanden teilweise unschöne Zeilenumbrüche. Deshalb habe ich die Schriftgrössen und das Umbruchverhalten entsprechend angepasst.
+
+**Kontaktformular und Sicherheit**
+
+Die visuelle Umsetzung des Kontaktformulars war vergleichsweise unkompliziert. Die funktionale Umsetzung jedoch löste bei mir bei zunächst eine Alarmglocke aus und es tauchten Fragen auf wie “Welche E-Mail-Adresse nutze ich hierfür?”, “Wie mache ich das, dass mir nicht ständig irgendwelche Bots schreiben?” oder “Wie sieht es mit dem Datenschutz aus, ändert sich da etwas?”. Aus diesem Grund habe ich mich bewusst dazu entschieden, das Formular erst zu aktivieren, wenn diese Punkte ausreichend geklärt sind.
+
+**6. Learnings**
+
+**Modulares Denken**
+
+Eines meiner wichtigsten Learnings war, wie sinnvoll ein modularer Aufbau einer Website ist. Anfangs habe ich stärker in einzelnen Seiten gedacht. Im Verlauf des Projekts wurde mir bewusst, dass es langfristig viel sinnvoller ist, wiederverwendbare Komponenten zu entwickeln. Dadurch kann ich meine Website später einfacher erweitern, ohne für jede neue Seite oder jedes neue Projekt erneut programmieren zu müssen.
+
+**Zusammenspiel von Backend und Frontend**
+
+Durch die Arbeit mit WordPress und Carbon Fields habe ich besser verstanden, wie Inhalte im Backend erfasst, verarbeitet und im Frontend dynamisch ausgegeben werden. Mir wurde auch bewusst, dass eine gute Website nicht nur für die Besucher:innen funktionieren muss, sondern auch für die Person, die sie später pflegt.
+
+**Design und technische Umsetzung**
+
+Während der Umsetzung wurde mir bewusst, dass nicht alles, was in Figma gut aussieht, automatisch auch im Browser funktioniert und auch nutzerfreundlich ist.  Eine Website muss mit unterschiedlichen Bildschirmgrössen, Textlängen und Bildformaten umgehen können. Das hat mir geholfen, meine gestalterischen Entscheidungen auch aus einer technischen Perspektive zu betrachten.
+
+**KI als Unterstützung**
+
+Während der Entwicklung habe ich ChatGPT regelmässig als Unterstützung genutzt, insbesondere bei der Erstellung und Anpassung von Code, der Fehlersuche und der Optimierung des Responsive Designs. Dabei habe ich gemerkt, dass KI zwar sehr hilfreich sein kann, vorgeschlagene Lösungen aber nicht immer direkt funktionieren oder das gewünschte gestalterische Ergebnis liefern. Viele Anpassungen mussten mehrfach getestet und präzisiert werden. Die Manuals von Lea waren aber eine grosse Hilfe.
