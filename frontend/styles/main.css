@@ -1676,3 +1676,65 @@ and (prefers-reduced-motion: no-preference) {
         cursor: not-allowed !important;
     }
 }
+
+/* Contact Form Character Counters */
+
+[data-module="contact-form"] {
+
+    .character-counter {
+        display: block;
+        align-self: flex-end;
+        margin-top: -4px;
+        font-family: var(--font-primary);
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--color-vino);
+        opacity: 0.75;
+    }
+
+    .character-counter.is-limit {
+        opacity: 1;
+        font-weight: 600;
+    }
+
+
+    /* Form Feedback */
+
+    .form-notice {
+        padding: 18px 24px;
+        border-radius: 16px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .form-notice.is-success {
+        background-color: var(--color-vino);
+        color: var(--color-creme);
+    }
+
+    .form-notice.is-error {
+        background-color: var(--color-creme);
+        color: var(--color-vino);
+        border: 2px solid var(--color-vino);
+    }
+
+}
+
+
+/* Contact Form: Mobile */
+
+@media (max-width: 768px) {
+
+    [data-module="contact-form"] {
+
+        .character-counter {
+            font-size: 11px;
+        }
+
+        .form-notice {
+            padding: 14px 18px;
+        }
+
+    }
+
+}

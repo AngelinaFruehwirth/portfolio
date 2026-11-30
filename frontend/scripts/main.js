@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initImageGallery();
     initMobileMenu();
     initCustomCursor();
+    initCharacterCounters();
 
 });
 
@@ -384,6 +385,57 @@ function initCustomCursor() {
             hideCursor();
 
         }
+
+    });
+
+}
+
+
+/* Contact Form Character Counters */
+
+function initCharacterCounters() {
+
+    const counters = document.querySelectorAll(
+        '[data-counter-for]'
+    );
+
+    counters.forEach(counter => {
+
+        const field = document.getElementById(
+            counter.dataset.counterFor
+        );
+
+        if (!field) {
+            return;
+        }
+
+
+        /* Update character count */
+
+        function updateCounter() {
+
+            const currentLength = field.value.length;
+            const maxLength = field.maxLength;
+
+            counter.textContent =
+                `${currentLength} / ${maxLength} Zeichen`;
+
+            counter.classList.toggle(
+                'is-limit',
+                currentLength >= maxLength
+            );
+
+        }
+
+
+        /* Update counter while typing */
+
+        field.addEventListener('input', updateCounter);
+
+
+        /* Initialize character counter */
+
+        updateCounter();
 
     });
 
