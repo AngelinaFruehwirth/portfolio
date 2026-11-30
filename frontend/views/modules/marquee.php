@@ -43,8 +43,16 @@ $words = preg_split('/\s+/u', $text);
                             <?= esc_html($word) ?>
                         </span>
 
-                        <span class="marquee-separator">
-                            ✳
+                       <span class="marquee-separator">
+                            <svg
+                                viewBox="0 0 32 32"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                aria-hidden="true"
+                            >
+                                <path d="M16 2V30 M2 16H30 M6 6L26 26 M26 6L6 26"/>
+                            </svg>
                         </span>
 
                     <?php endforeach; ?>

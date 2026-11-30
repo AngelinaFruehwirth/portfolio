@@ -1796,12 +1796,20 @@ and (prefers-reduced-motion: no-preference) {
     }
 
 
-    /* Marquee Separator */
+   /* Marquee Separator */
 
     .marquee-separator {
-        font-family: var(--font-primary);
-        font-size: clamp(28px, 5vw, 70px);
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
         margin: 0 40px;
+
+        svg {
+            display: block;
+            width: clamp(28px, 5vw, 70px);
+            height: auto;
+            color: var(--color-creme);
+        }
     }
 
 
