@@ -42,13 +42,13 @@ $data = $args['data'];
         </div>
 
 
-        <!-- Credits -->
+        <!-- Projektdetails -->
 
         <?php if (!empty($data['credits'])) : ?>
 
             <div class="credits">
 
-                <h3 class="credits-title">Credits</h3>
+                <h3 class="credits-title">Projektdetails</h3>
 
                 <p class="credits-text">
                     <?= nl2br(esc_html($data['credits'])) ?>

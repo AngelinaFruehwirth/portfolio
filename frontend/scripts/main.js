@@ -1,4 +1,3 @@
-
 /* Initialization of all available modules. */
 
 document.addEventListener('DOMContentLoaded', () => {
