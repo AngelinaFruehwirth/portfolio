@@ -1,4 +1,3 @@
-
 <?php
 $data = $args['data'];
 ?>
@@ -35,5 +34,19 @@ $data = $args['data'];
         <?php endif; ?>
 
     </div>
+
+
+    <!-- Hero Foreground -->
+
+    <?php if (!empty($data['foreground_image']['src'])) : ?>
+
+        <img
+            class="hero-foreground"
+            src="<?= esc_url($data['foreground_image']['src']) ?>"
+            alt=""
+            aria-hidden="true"
+        >
+
+    <?php endif; ?>
 
 </section>

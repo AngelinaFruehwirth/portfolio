@@ -1,4 +1,3 @@
-
 <?php
 
 use Carbon_Fields\Container;
@@ -31,8 +30,11 @@ function create_modules_field(bool $is_project = false) {
                 Field::make('textarea', 'subline', 'Subline')
                     ->set_rows(3),
 
-                Field::make('image', 'image', 'Bild')
+                Field::make('image', 'image', 'Hintergrundbild')
                     ->set_required(),
+
+                Field::make('image', 'foreground_image', 'Vordergrundbild')
+                    ->set_help_text('Optional. Freigestelltes PNG oder WebP mit exakt denselben Bildabmessungen wie das Hintergrundbild.'),
             ])
 
             // -> overview_projects
@@ -249,6 +251,16 @@ function render_modules(): void {
         switch ($module['_type']) {
 
             case 'hero_front':
+                $module['image'] = get_media_by_id(
+                    $module['image'],
+                    'full'
+                );
+
+                $module['foreground_image'] = !empty($module['foreground_image'])
+                    ? get_media_by_id((int) $module['foreground_image'], 'full')
+                    : [];
+                break;
+
             case 'project_hero':
             case 'project_details':
             case 'single_image':
