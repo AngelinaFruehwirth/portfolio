@@ -13,7 +13,7 @@ function create_modules_field(bool $is_project = false) {
     $field_name = $is_project ? 'project_modules' : 'modules';
 
     $modules = Field::make('complex', $field_name, 'Inhaltsmodule')
-        ->set_help_text('Inhalte hinzufügen und in die gewünschte Reihenfolge bringen.');
+        ->set_help_text('Module über das Pluszeichen hinzufügen und in die gewünschte Reihenfolge bringen. Felder mit einem Stern sind Pflichtfelder.');
 
 
     // -> Seitenspezifische Module
@@ -24,11 +24,12 @@ function create_modules_field(bool $is_project = false) {
 
             // -> hero_front
             ->add_fields('hero_front', 'Hero Startseite', [
-                Field::make('text', 'title', 'Titel')
+                Field::make('text', 'title', 'Überschrift')
                     ->set_required(),
 
-                Field::make('textarea', 'subline', 'Subline')
-                    ->set_rows(3),
+                Field::make('textarea', 'subline', 'Untertitel')
+                    ->set_rows(3)
+                    ->set_help_text('Optional. Kurzer Text unterhalb der Überschrift.'),
 
                 Field::make('image', 'image', 'Hintergrundbild')
                     ->set_required(),
@@ -38,11 +39,11 @@ function create_modules_field(bool $is_project = false) {
             ])
 
             // -> overview_projects
-            ->add_fields('overview_projects', 'Übersicht Projekte', [
-                Field::make('text', 'title', 'Titel')
+            ->add_fields('overview_projects', 'Projektauswahl (Startseite)', [
+                Field::make('text', 'title', 'Überschrift')
                     ->set_required(),
 
-                Field::make('association', 'selection', 'Auswahl Projekte')
+                Field::make('association', 'selection', 'Projekte auswählen')
                     ->set_types([
                         [
                             'type' => 'post',
@@ -59,16 +60,17 @@ function create_modules_field(bool $is_project = false) {
                     ->set_required(),
 
                 Field::make('textarea', 'text', 'Einleitungstext')
-                    ->set_rows(5),
+                    ->set_rows(5)
+                    ->set_help_text('Optional. Einführung in die Seite.'),
 
-                Field::make('image', 'image', 'Freigestelltes Bild')
-                    ->set_help_text('Optional. PNG oder WebP mit transparentem Hintergrund.'),
+                Field::make('image', 'image', 'Bild')
+                    ->set_help_text('Optional. Über mich: normales Portraitfoto im Format 4:5. Projektübersicht: freigestelltes PNG oder WebP mit transparentem Hintergrund.'),
             ])
 
             // -> all_projects
-            ->add_fields('all_projects', 'Alle Projekte', [
+            ->add_fields('all_projects', 'Projektübersicht (alle Projekte)', [
                 Field::make('text', 'title', 'Überschrift')
-                    ->set_help_text('Optional. Alle veröffentlichten Projekte werden automatisch angezeigt.'),
+                    ->set_help_text('Optional. Alle veröffentlichten Projekte werden automatisch angezeigt, die neuesten zuerst.'),
             ])
 
             // -> contact_form
@@ -92,8 +94,8 @@ function create_modules_field(bool $is_project = false) {
         $modules
 
             // -> project_hero
-            ->add_fields('project_hero', 'Hero', [
-                Field::make('text', 'title', 'Hero-Titel')
+            ->add_fields('project_hero', 'Hero Projektseite', [
+                Field::make('text', 'title', 'Überschrift')
                     ->set_required(),
 
                 Field::make('image', 'image', 'Hintergrundbild')
@@ -114,12 +116,13 @@ function create_modules_field(bool $is_project = false) {
                     ->set_width(35),
 
                 Field::make('text', 'title', 'Überschrift')
-                    ->set_width(65),
+                    ->set_width(65)
+                    ->set_help_text('Optional. Individuelle Überschrift für diesen Abschnitt.'),
 
                 Field::make('rich_text', 'text', 'Text')
                     ->set_required(),
 
-                Field::make('textarea', 'credits', 'Credits')
+                Field::make('textarea', 'credits', 'Mitwirkende / Credits')
                     ->set_rows(3)
                     ->set_help_text('Optional. Beteiligte Personen oder Verantwortlichkeiten.'),
             ]);

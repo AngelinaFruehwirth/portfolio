@@ -94,10 +94,14 @@
         padding: 10px 24px;
         border-radius: 24px;
         background-color: var(--color-sky);
-        color: var(--color-vino);
         transition:
             background-color 0.25s ease,
             transform 0.25s ease;
+    }
+
+    /* Header: Contact Button Contrast */
+    .nav-container .nav .nav-contact a {
+        color: var(--color-vino);
     }
 
     /* Contact Button Hover */
@@ -391,6 +395,15 @@
     margin-top: 80px;
 }
 
+/* Projects Overview Page */
+
+[data-page="page"][data-slug="projekte"] {
+    background-color: var(--color-creme);
+    color: var(--color-vino);
+    font-family: var(--font-primary);
+    height: auto;
+}
+
 /* About Page */
 
 [data-page="page"][data-slug="ueber-mich"] {
@@ -401,48 +414,10 @@
     padding-bottom: 120px;
 }
 
-[data-page="page"][data-slug="ueber-mich"] > [data-module="page-intro"] {
-    padding: clamp(120px, 9vw, 160px) 8% 40px;
-
-    .intro-content {
-        position: relative;
-        width: 100%;
-        max-width: 1200px;
-        margin: 0 auto;
-        z-index: 2;
-    }
-
-    .title {
-        font-size: clamp(36px, 6.5vw, 105px);
-    }
-
-    .intro-image {
-        position: absolute;
-        top: 12px;
-        right: max(8%, calc((100% - 1320px) / 2));
-        width: min(58%, 740px);
-        height: clamp(400px, 38vw, 650px);
-        max-height: none;
-        object-fit: contain;
-        object-position: right top;
-        z-index: 1;
-    }
-
-    /* Match the project overview intro height on desktop */
-    min-height: 580px;
-}
-
 [data-page="page"][data-slug="ueber-mich"] > :is([data-module="text-block"], [data-module="image-gallery"], [data-module="single-image"], [data-module="video-embed"]) {
     width: 84%;
     max-width: 1200px;
     margin: 80px auto 0;
-}
-
-/* Spacing after the intro */
-@media (min-width: 1025px) {
-    [data-page="page"][data-slug="ueber-mich"] > [data-module="page-intro"] + :is([data-module="text-block"], [data-module="image-gallery"], [data-module="single-image"], [data-module="video-embed"]) {
-        margin-top: 50px;
-    }
 }
 
 [data-page="page"][data-slug="ueber-mich"] > [data-module="text-block"] .text {
@@ -682,45 +657,132 @@
 /* Page Intro Module */
 
 [data-module="page-intro"] {
+    /* Keep the background full-width; limit only the inner composition. */
+    --intro-content-width: 1280px;
+    --intro-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    --intro-gap: clamp(30px, 5vw, 80px);
+    --intro-title-size: clamp(32px, 4.8vw, 80px);
+    --intro-image-width: 520px;
+
     box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 80px max(8%, calc((100% - var(--intro-content-width)) / 2));
     background-color: var(--color-creme);
     color: var(--color-vino);
     font-family: var(--font-primary);
-    padding: clamp(120px, 9vw, 160px) 8% 40px;
-    min-height: 580px;
+    display: grid;
+    grid-template-columns: var(--intro-columns);
+    align-items: center;
+    gap: var(--intro-gap);
     isolation: isolate;
 
+    /* Intro Content */
+
     .intro-content {
-        position: relative;
-        max-width: 1200px;
-        margin: 0 auto;
+        width: 100%;
+        min-width: 0;
     }
 
+    /* Intro Title */
+
     .title {
+        margin: 0;
         font-family: var(--font-display);
-        font-size: clamp(40px, 8vw, 120px);
+        font-size: var(--intro-title-size);
         line-height: 1.05;
         text-transform: uppercase;
         overflow-wrap: anywhere;
     }
 
+    /* Intro Text */
+
     .text {
-        max-width: min(540px, 55%);
-        margin-top: 20px;
+        max-width: 540px;
+        margin-top: 24px;
         font-size: 18px;
         line-height: 1.6;
     }
 
+    /* Intro Image Wrapper */
+
+    .intro-image-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: var(--intro-image-width);
+        min-width: 0;
+        aspect-ratio: 1 / 1;
+        justify-self: center;
+        isolation: isolate;
+    }
+
+    /* Intro Image */
+
     .intro-image {
         position: absolute;
-        top: 12px;
-        right: max(8%, calc((100% - 1200px) / 2));
-        width: 42%;
-        height: clamp(320px, 29vw, 480px);
+        inset: auto 0 0;
+        display: block;
+        width: 100%;
+        height: 100%;
         object-fit: contain;
-        object-position: center top;
-        pointer-events: none;
+        object-position: center bottom;
         z-index: 1;
+        pointer-events: none;
+    }
+
+    /* Intro without Image */
+
+    &:not(:has(.intro-image-wrapper)) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* About Page: Portrait */
+
+[data-page="page"][data-slug="ueber-mich"] > [data-module="page-intro"] {
+    --intro-image-width: 440px;
+
+    .intro-image-wrapper {
+        aspect-ratio: 4 / 5;
+        border-radius: 24px;
+        overflow: hidden;
+    }
+
+    .intro-image {
+        object-fit: cover;
+        object-position: center;
+    }
+}
+
+/* Projects Page: Decorative Circle */
+
+[data-page="page"][data-slug="projekte"] > [data-module="page-intro"] {
+    --intro-content-width: 1176px;
+    --intro-columns: repeat(2, minmax(0, 1fr));
+    --intro-gap: 24px;
+    --intro-title-size: clamp(40px, 6vw, 92px);
+    --intro-image-width: 480px;
+
+    .intro-image-wrapper {
+        justify-self: start;
+    }
+
+    .intro-image-wrapper::before {
+        content: "";
+        position: absolute;
+        width: 85%;
+        aspect-ratio: 1 / 1;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background-color: var(--color-sky);
+        z-index: 0;
+    }
+
+    .intro-image {
+        height: 110%;
     }
 }
 
@@ -1151,6 +1213,68 @@
 
 /* Styling of utility classes, can be added anywhere in the project. */
 
+/* Desktop Layout */
+@media (min-width: 1025px) {
+
+    /* Image Gallery Module: Desktop Width */
+    [data-module="image-gallery"] {
+        .gallery-track {
+            max-width: min(850px, 97.78vh);
+        }
+    }
+
+    /* Spacing after the intro */
+
+    [data-page="page"][data-slug="ueber-mich"] > [data-module="page-intro"] + :is([data-module="text-block"], [data-module="image-gallery"], [data-module="single-image"], [data-module="video-embed"]) {
+        margin-top: 50px;
+    }
+
+    /* Desktop: Fullscreen Hero Modules */
+    :root {
+        --desktop-header-height: 88px;
+        --desktop-admin-bar-height: 0px;
+    }
+
+    body.admin-bar {
+        --desktop-admin-bar-height: 32px;
+    }
+
+    [data-layout="header"] {
+        box-sizing: border-box;
+        height: var(--desktop-header-height);
+    }
+
+    [data-module="hero-front"],
+    [data-module="hero_front"],
+    [data-page="project"] > [data-module="project-hero"] {
+        box-sizing: border-box;
+        height: calc(100vh - var(--desktop-header-height) - var(--desktop-admin-bar-height));
+        height: calc(100dvh - var(--desktop-header-height) - var(--desktop-admin-bar-height));
+        min-height: 0;
+    }
+
+    [data-module="project-hero"] .hero-title {
+        font-size: clamp(32px, 5.6vw, 105px);
+        text-wrap: balance;
+        word-break: normal;
+        overflow-wrap: anywhere;
+        margin: 0;
+    }
+
+    /* Desktop: Compact Footer */
+    [data-layout="footer"] {
+        padding: 24px 8% 24px;
+
+        .footer-brand {
+            gap: 16px;
+        }
+
+        .footer-links {
+            margin-bottom: 24px;
+        }
+    }
+}
+
 /* BREAKPOINT: 3xl */
 @media (max-width: 1514px) {
 
@@ -1166,20 +1290,16 @@
 
     /* Page Intro Module */
 
-    [data-module="page-intro"] {
-        min-height: 380px;
-        .intro-image {
-            right: 5%;
-            height: 320px;
-        }
-    }
+    [data-module="page-intro"],
+    [data-page="page"][data-slug="projekte"] > [data-module="page-intro"] {
+        --intro-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        --intro-gap: 30px;
+        --intro-title-size: clamp(30px, 4.5vw, 48px);
 
-    /* About Page */
-    [data-page="page"][data-slug="ueber-mich"] > [data-module="page-intro"] {
-        min-height: 460px;
-        .intro-image {
-            width: 48%;
-            height: 400px;
+        padding: 60px 7%;
+
+        .text {
+            font-size: 16px;
         }
     }
 
@@ -1338,31 +1458,6 @@
 
     [data-page="page"][data-slug="ueber-mich"] {
         padding-bottom: 60px;
-    }
-
-    [data-page="page"][data-slug="ueber-mich"] > [data-module="page-intro"] {
-        min-height: 0;
-        padding: 8px 7% 20px;
-        display: flex;
-        flex-direction: column;
-
-        .intro-content {
-            padding-top: 0;
-        }
-
-        .intro-image {
-            position: static;
-            order: -1;
-            width: 100%;
-            height: clamp(230px, 65vw, 360px);
-            margin: 0;
-            transform: translate(8%, 6px);
-            object-position: right bottom;
-        }
-
-        .title {
-            font-size: clamp(30px, 8vw, 60px);
-        }
     }
 
     [data-page="page"][data-slug="ueber-mich"] > :is([data-module="text-block"], [data-module="image-gallery"], [data-module="single-image"], [data-module="video-embed"]) {
@@ -1585,43 +1680,45 @@
     }
     /* Page Intro Module */
 
-    [data-module="page-intro"] {
-        padding: 24px 7% 32px;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
+    [data-module="page-intro"],
+    [data-page="page"][data-slug="projekte"] > [data-module="page-intro"] {
+        --intro-columns: minmax(0, 1fr);
+        --intro-gap: 32px;
+        --intro-title-size: clamp(28px, 8vw, 58px);
 
-        .intro-image {
-            position: static;
-            order: -1;
-            width: 100%;
-            height: clamp(280px, 78vw, 420px);
-            margin-bottom: -18px;
-            object-position: center bottom;
-        }
-
-        .intro-content {
-            width: 100%;
-            z-index: 2;
-        }
-
-        .title {
-            font-size: clamp(32px, 9vw, 64px);
-        }
+        padding: 48px 7% 40px;
 
         .text {
             max-width: 100%;
+            margin-top: 20px;
             font-size: 16px;
+        }
+
+        .intro-image-wrapper {
+            max-width: 420px;
+            justify-self: center;
         }
     }
 
-    /* Project overview intro: image overlaps the title in the foreground */
+    /* About Page: Mobile Portrait */
+
+    [data-page="page"][data-slug="ueber-mich"] > [data-module="page-intro"] {
+        .intro-image-wrapper {
+            border-radius: 16px;
+        }
+    }
+
+    /* Projects Page: Mobile Circle */
+
     [data-page="page"][data-slug="projekte"] > [data-module="page-intro"] {
+        --intro-title-size: clamp(36px, 10vw, 64px);
+
+        .intro-image-wrapper {
+            max-width: 340px;
+        }
+
         .intro-image {
-            position: relative;
-            transform: translate(20%, 28px);
-            margin-bottom: -4px;
-            z-index: 3;
+            height: 105%;
         }
     }
 
@@ -1667,128 +1764,6 @@
 
 }
 
-/* Tablet: Page Intro Module */
-@media (min-width: 641px) and (max-width: 1024px) {
-    [data-page="page"]:is([data-slug="projekte"], [data-slug="ueber-mich"]) > [data-module="page-intro"] {
-        display: grid;
-        grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
-        align-items: center;
-        gap: 20px;
-        padding: 48px 7% 36px;
-        min-height: 0;
-
-        .intro-content {
-            grid-column: 1;
-            grid-row: 1;
-            width: 100%;
-            min-width: 0;
-            margin: 0;
-            padding: 0;
-        }
-
-        .title {
-            font-size: clamp(32px, 5.1vw, 58px);
-            overflow-wrap: normal;
-        }
-
-        .text {
-            max-width: 100%;
-            font-size: 16px;
-        }
-
-        .intro-image {
-            grid-column: 2;
-            grid-row: 1;
-            position: static;
-            order: 0;
-            width: 100%;
-            height: clamp(240px, 39vw, 400px);
-            max-height: none;
-            margin: 0;
-            transform: none;
-            translate: none;
-            object-fit: contain;
-            object-position: center;
-        }
-    }
-
-    [data-page="page"][data-slug="ueber-mich"] > [data-module="page-intro"] {
-        .title {
-            font-size: clamp(27px, 4.25vw, 48px);
-        }
-    }
-}
-
-/* Header: Contact Button Contrast */
-[data-layout="header"] .nav-container .nav .nav-contact a {
-    color: var(--color-vino);
-}
-
-/* Desktop: Page Intro Top Spacing */
-@media (min-width: 1025px) {
-
-    /* Image Gallery Module: Desktop Width */
-    [data-module="image-gallery"] {
-        .gallery-track {
-            max-width: min(850px, 97.78vh);
-        }
-    }
-
-    [data-page="page"]:is([data-slug="projekte"], [data-slug="ueber-mich"]) > [data-module="page-intro"] {
-        padding-top: calc(clamp(120px, 9vw, 160px) + 64px);
-        min-height: 644px;
-
-        .intro-image {
-            top: 76px;
-        }
-    }
-
-    /* Desktop: Fullscreen Hero Modules */
-    :root {
-        --desktop-header-height: 88px;
-        --desktop-admin-bar-height: 0px;
-    }
-
-    body.admin-bar {
-        --desktop-admin-bar-height: 32px;
-    }
-
-    [data-layout="header"] {
-        box-sizing: border-box;
-        height: var(--desktop-header-height);
-    }
-
-    [data-module="hero-front"],
-    [data-module="hero_front"],
-    [data-page="project"] > [data-module="project-hero"] {
-        box-sizing: border-box;
-        height: calc(100vh - var(--desktop-header-height) - var(--desktop-admin-bar-height));
-        height: calc(100dvh - var(--desktop-header-height) - var(--desktop-admin-bar-height));
-        min-height: 0;
-    }
-
-    [data-module="project-hero"] .hero-title {
-        font-size: clamp(32px, 5.6vw, 105px);
-        text-wrap: balance;
-        word-break: normal;
-        overflow-wrap: anywhere;
-        margin: 0;
-    }
-
-    /* Desktop: Compact Footer */
-    [data-layout="footer"] {
-        padding: 24px 8% 24px;
-
-        .footer-brand {
-            gap: 16px;
-        }
-
-        .footer-links {
-            margin-bottom: 24px;
-        }
-    }
-}
-
 /* Custom Cursor */
 
 .custom-cursor {
@@ -1815,9 +1790,9 @@ and (prefers-reduced-motion: no-preference) {
         opacity: 0;
         transform: translate(-50%, -50%);
         transition:
-        width 0.15s ease,
-        height 0.15s ease,
-        background-color 0.15s ease;
+            width 0.15s ease,
+            height 0.15s ease,
+            background-color 0.15s ease;
     }
 
     .custom-cursor.is-visible {
@@ -1840,12 +1815,8 @@ and (prefers-reduced-motion: no-preference) {
     body:has(:is(input, textarea, select, [contenteditable="true"], iframe, button:disabled, #wpadminbar):hover) .custom-cursor {
         opacity: 0;
     }
-}
 
-/* Hide default cursor */
-
-@media (hover: hover) and (pointer: fine)
-and (prefers-reduced-motion: no-preference) {
+    /* Hide default cursor */
 
     body:has(.custom-cursor.is-visible),
     body:has(.custom-cursor.is-visible) * {

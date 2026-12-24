@@ -29,11 +29,15 @@ $data = $args['data'];
 
     <?php if (!empty($data['image']['src'])) : ?>
 
-        <img
-            class="intro-image"
-            src="<?= esc_url($data['image']['src']) ?>"
-            alt="<?= esc_attr($data['image']['alt'] ?? '') ?>"
-        >
+        <div class="intro-image-wrapper">
+
+            <img
+                class="intro-image"
+                src="<?= esc_url($data['image']['src']) ?>"
+                alt="<?= esc_attr($data['image']['alt'] ?? '') ?>"
+            >
+
+        </div>
 
     <?php endif; ?>
 
