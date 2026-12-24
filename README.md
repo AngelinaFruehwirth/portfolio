@@ -108,7 +108,7 @@ Nachdem die grundlegenden Seiten und Module funktionierten (wohoo), habe ich mic
 
 **Phase 5 – Responsive Design**
 
-Ein relativ grosser Teil der Umsetzung bestand darin, die Website für verschiedene Bildschirmgrössen zu optimieren. Ich habe die einzelnen Seiten in den Entwicklertools des Browsers überprüft und die CSS-Regeln schrittweise angepasst. Besonders die Über-mich-Seite und die Projektübersicht benötigten mehrere Überarbeitungen, da die freigestellten Bilder je nach Bildschirmgrösse unterschiedlich mit den Texten interagierten.
+Ein relativ grosser Teil der Umsetzung bestand darin, die Website für verschiedene Bildschirmgrössen zu optimieren. Ich habe die einzelnen Seiten in den Entwicklertools des Browsers überprüft und die CSS-Regeln schrittweise angepasst. Besonders die Über mich Seite und die Projektübersicht benötigten am Anfang mehrere Überarbeitungen, da die freigestellten Bilder je nach Bildschirmgrösse unterschiedlich mit den Texten interagierten. Bei der Über mich Seite entschied ich mich dann schlussendlich für ein normales Bildformat und bei der Projektübersicht Seite hinterlegte ich das freigestellte Bild mit einem Kreis.
 
 **Phase 6 – Funktionale Umsetzung des Kontaktformulars**
 
@@ -140,15 +140,11 @@ Zu Beginn fiel es mir schwer, den Überblick über die verschiedenen Dateien und
 
 **PHP und Syntaxfehler**
 
-Bei der Erstellung neuer Module kam es immer wieder zu kleineren Syntaxfehlern, beispielsweise durch fehlende Zeichen oder fehlerhafte Methodenverkettungen. Das führte jeweils dazu, dass meine Website einen Fatal Error warf und mir beim ersten Mal einen ziemlichen Schock verpasste. Dadurch habe ich aber gelernt, Änderungen schrittweise vorzunehmen, die Funktion regelmässig zu überprüfen und Ruhe zu bewahren :)
+Bei der Erstellung neuer Module kam es immer wieder zu kleineren Syntaxfehlern, beispielsweise durch fehlende Zeichen oder fehlerhafte Methodenverkettungen. Das führte jeweils dazu, dass meine Website einen Fatal Error warf und mir beim ersten Mal einen ziemlichen Schock verpasste...dachte schon ich habe das Internet gelöscht :) Dadurch habe ich aber gelernt, Änderungen schrittweise vorzunehmen, die Funktion regelmässig zu überprüfen und Ruhe zu bewahren.
 
 **Struktur des WordPress-Backends**
 
 Während der Entwicklung wurde mein Backend zunehmend unübersichtlich. Teilweise waren Felder doppelt vorhanden oder Inhalte konnten nicht so flexibel eingesetzt werden, wie ich es wollte. Deshalb habe ich die Struktur nochmals überarbeitet und die Inhaltsmodule für normale Seiten und Projekte voneinander getrennt. Dadurch wurde das Backend deutlich übersichtlicher und flexibler.
-
-**Responsive Bild-Text-Kompositionen**
-
-Die grösste gestalterische Herausforderung war für mich die responsive Umsetzung der freigestellten Bilder auf der Über-mich-Seite und der Projektübersicht. Auf Desktop funktionierten die überlagernden Bild-Text-Kompositionen gut. Auf Mobile wirkten die Bilder hingegen zunächst verloren und hatten kaum noch eine Verbindung zur Überschrift. Bei gewissen Tablet-Grössen überlagerten die Bilder sogar den Fliesstext, wodurch dieser nicht mehr vollständig lesbar war. Ich habe deshalb verschiedene Bildpositionen, Grössen, Abstände und Überlagerungen ausprobiert. Für die Tablet-Ansicht wurde schliesslich eine eigene Layoutlösung definiert.
 
 **Burger-Menü und Browser-Cache**
 
@@ -190,13 +186,9 @@ Während der Umsetzung wurde mir bewusst, dass nicht alles, was in Figma gut aus
 
 Insbesondere durch die Umsetzung des Kontaktformulars habe ich gelernt, dass hinter einem scheinbar simplen Formular deutlich mehr steckt als ein paar Eingabefelder und ein Senden-Button. Die Daten müssen nicht nur verarbeitet und weitergeleitet, sondern auch überprüft und vor Missbrauch geschützt werden.
 
-Zudem wurde mir durch die Arbeit mit einem öffentlichen GitHub-Repository bewusst, dass sensible Informationen und Zugangsdaten nicht einfach im Code hinterlegt werden sollten.
-
 **Animationen und Interaktivität**
 
 Durch die Umsetzung des Custom Cursors und des animierten Lauftexts habe ich mich intensiver mit den Möglichkeiten von CSS und JavaScript auseinandergesetzt. Dabei habe ich gelernt, dass sich gewisse Animationen bereits mit relativ wenig Code und teilweise sogar ganz ohne JavaScript umsetzen lassen.
-
-Gleichzeitig wurde mir bewusst, dass solche Elemente nicht nur aus einer gestalterischen Perspektive betrachtet werden sollten, sondern auch hinsichtlich Nutzerfreundlichkeit und Barrierefreiheit.
 
 **KI als Unterstützung**
 
