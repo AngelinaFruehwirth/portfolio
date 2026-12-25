@@ -35,7 +35,7 @@ function create_modules_field(bool $is_project = false) {
                     ->set_required(),
 
                 Field::make('image', 'foreground_image', 'Vordergrundbild')
-                    ->set_help_text('Optional. Freigestelltes PNG oder WebP mit exakt denselben Bildabmessungen wie das Hintergrundbild.'),
+                    ->set_help_text('Optional. Freigestelltes PNG mit exakt denselben Bildabmessungen wie das Hintergrundbild.'),
             ])
 
             // -> overview_projects
@@ -64,7 +64,7 @@ function create_modules_field(bool $is_project = false) {
                     ->set_help_text('Optional. Einführung in die Seite.'),
 
                 Field::make('image', 'image', 'Bild')
-                    ->set_help_text('Optional. Über mich: normales Portraitfoto im Format 4:5. Projektübersicht: freigestelltes PNG oder WebP mit transparentem Hintergrund.'),
+                    ->set_help_text('Portraitfoto im Format 4:5.'),
             ])
 
             // -> all_projects
